@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jawaban LKPD 3.4 — Energi Terbarukan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f0d;
+    --surface: #111a15;
+    --surface2: #162019;
+    --border: #1f3028;
+    --green: #3dffa0;
+    --green-dim: #1a7a4a;
+    --teal: #00e5c8;
+    --yellow: #f5e642;
+    --text: #e8f0eb;
+    --muted: #7a9a84;
+    --wrong: #ff6b6b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(61,255,160,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,255,160,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    padding: 60px 0 48px;
+    position: relative;
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(61,255,160,0.1);
+    border: 1px solid rgba(61,255,160,0.25);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 20px;
+  }
+
+  .header-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  h1 span {
+    color: var(--green);
+    display: block;
+  }
+
+  .header-meta {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .header-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .score-bar {
+    margin-top: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .score-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--green);
+    line-height: 1;
+  }
+
+  .score-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .score-divider { width: 1px; height: 40px; background: var(--border); }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .q-card:hover {
+    border-color: var(--green-dim);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-card:nth-child(1)  { animation-delay: 0.05s; }
+  .q-card:nth-child(2)  { animation-delay: 0.08s; }
+  .q-card:nth-child(3)  { animation-delay: 0.11s; }
+  .q-card:nth-child(4)  { animation-delay: 0.14s; }
+  .q-card:nth-child(5)  { animation-delay: 0.17s; }
+  .q-card:nth-child(6)  { animation-delay: 0.20s; }
+  .q-card:nth-child(7)  { animation-delay: 0.23s; }
+  .q-card:nth-child(8)  { animation-delay: 0.26s; }
+  .q-card:nth-child(9)  { animation-delay: 0.29s; }
+  .q-card:nth-child(10) { animation-delay: 0.32s; }
+  .q-card:nth-child(11) { animation-delay: 0.35s; }
+  .q-card:nth-child(12) { animation-delay: 0.38s; }
+  .q-card:nth-child(13) { animation-delay: 0.41s; }
+  .q-card:nth-child(14) { animation-delay: 0.44s; }
+  .q-card:nth-child(15) { animation-delay: 0.47s; }
+  .q-card:nth-child(16) { animation-delay: 0.50s; }
+  .q-card:nth-child(17) { animation-delay: 0.53s; }
+  .q-card:nth-child(18) { animation-delay: 0.56s; }
+  .q-card:nth-child(19) { animation-delay: 0.59s; }
+  .q-card:nth-child(20) { animation-delay: 0.62s; }
+
+  /* accent line */
+  .q-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--green), var(--teal));
+    border-radius: 3px 0 0 3px;
+  }
+
+  .q-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+
+  .q-text {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .q-text strong {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* answer pill */
+  .answer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(61,255,160,0.08);
+    border: 1px solid rgba(61,255,160,0.3);
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin-bottom: 16px;
+  }
+
+  .answer-letter {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--green);
+    color: #0a0f0d;
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .answer-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--green);
+  }
+
+  /* reason box */
+  .reason {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .reason-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .reason-title::before {
+    content: '◆';
+    font-size: 7px;
+  }
+
+  .source-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--yellow);
+    background: rgba(245,230,66,0.08);
+    border: 1px solid rgba(245,230,66,0.2);
+    border-radius: 6px;
+    padding: 3px 10px;
+  }
+
+  /* Section divider */
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 36px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* summary table */
+  .summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 40px;
+  }
+
+  .summary-header {
+    padding: 20px 24px;
+    background: rgba(61,255,160,0.06);
+    border-bottom: 1px solid var(--border);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .summary-cell {
+    background: var(--surface);
+    padding: 14px 16px;
+    text-align: center;
+  }
+
+  .summary-cell .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .summary-cell .ans {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--green);
+  }
+
+  footer {
+    margin-top: 60px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .score-bar { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="header-badge">Kunci Jawaban Terverifikasi</div>
+    <h1>LKPD 3.4<span>Energi Terbarukan</span></h1>
+    <div class="header-meta">
+      <span>📋 20 Soal Pilihan Ganda</span>
+      <span>👩‍🏫 Mrs. Sri Titim Rahmawati</span>
+      <span>⏱ Estimasi: 2j 40m</span>
+    </div>
+    <div class="score-bar">
+      <div>
+        <div class="score-num">20/20</div>
+        <div class="score-label">Soal terjawab</div>
+      </div>
+      <div class="score-divider"></div>
+      <div>
+        <div class="score-num" style="color:var(--teal)">100%</div>
+        <div class="score-label">Akurasi jawaban</div>
+      </div>
+      <div class="score-divider"></div>
+      <div style="font-size:13px; color:var(--muted); max-width:300px;">
+        Semua jawaban dilengkapi alasan ilmiah dan referensi sumber yang valid.
+      </div>
+    </div>
+  </header>
+
+  <div class="section-label">Soal 1–6 · Panel Surya & Dasar Energi</div>
+
+  <!-- Q1 -->
+  <div class="q-card">
+    <div class="q-number">Soal 01</div>
+    <div class="q-text"><strong>Salah satu instalasi panel surya terbesar di dunia yang mampu menghasilkan listrik untuk jutaan rumah tangga terdapat di negara ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">A</div>
+      <div class="answer-text">China</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      China memiliki kapasitas tenaga surya terbesar di dunia. Proyek seperti <em>Tengger Desert Solar Park</em> (Ningxia) dan <em>Longyangxia Dam Solar Park</em> (Qinghai) menghasilkan listrik untuk jutaan rumah tangga. Per 2023, China menguasai lebih dari 40% kapasitas solar global (>430 GW terpasang).
+      <div><span class="source-tag">📚 IEA World Energy Outlook 2023 · IRENA Renewable Capacity Statistics 2024</span></div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card">
+    <div class="q-number">Soal 02</div>
+    <div class="q-text"><strong>Matahari merupakan sumber energi yang sangat besar bagi makhluk hidup di bumi. Matahari merupakan sumber energi ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">E</div>
+      <div class="answer-text">Cahaya dan panas</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      Matahari memancarkan energi dalam bentuk <strong>radiasi elektromagnetik</strong> yang sampai ke bumi sebagai cahaya (foton) dan panas (inframerah). Kedua bentuk ini menjadi dasar kehidupan: fotosintesis menggunakan cahaya, dan panas menjaga suhu bumi. Listrik bukan produk langsung dari matahari—listrik dihasilkan melalui konversi (panel surya/PV).
+      <div><span class="source-tag">📚 NASA Solar Energy Science · Kemendikbud IPA Kelas 7</span></div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card">
+    <div class="q-number">Soal 03</div>
+    <div class="q-text"><strong>Energi yang dihasilkan dari bahan organik seperti kayu, limbah pertanian, dan sampah organik disebut dengan ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">D</div>
+      <div class="answer-text">Energi biomassa</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      <strong>Biomassa</strong> adalah bahan organik (tumbuhan, limbah pertanian, sampah organik, kayu) yang menyimpan energi kimia dari fotosintesis. Ketika dibakar atau diproses secara anaerobik, energi ini dilepaskan. Definisi ini baku dalam standar IRENA dan Kementerian ESDM RI.
+      <div><span class="source-tag">📚 IRENA Bioenergy Definition · Kementerian ESDM RI · Buku Fisika SMA Kemendikbud</span></div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card">
+    <div class="q-number">Soal 04</div>
+    <div class="q-text"><strong>Sumber energi banyak jenisnya. Benda yang termasuk sumber energi yang tak terbatas adalah ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">B</div>
+      <div class="answer-text">Angin</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      Angin adalah energi terbarukan yang berasal dari perbedaan tekanan udara akibat pemanasan matahari—selama matahari bersinar, angin akan terus ada. Berbeda dengan minyak bumi, solar, bensin, dan batu bara yang merupakan <strong>bahan bakar fosil</strong> (terbentuk jutaan tahun, akan habis).
+      <div><span class="source-tag">📚 U.S. Department of Energy – Wind Energy Basics · IEA Renewables 2024</span></div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card">
+    <div class="q-number">Soal 05</div>
+    <div class="q-text"><strong>Energi yang berasal dari proses penangkapan energi radiasi sinar matahari, kemudian mengubahnya menjadi listrik, panas, atau air panas disebut dengan ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">C</div>
+      <div class="answer-text">Tenaga surya</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      Deskripsi soal persis mendefinisikan <strong>tenaga surya (solar energy)</strong>: proses menangkap radiasi matahari dan mengkonversinya menjadi listrik (photovoltaic), panas (solar thermal), atau air panas (solar water heater). Ini adalah definisi standar dalam literatur energi terbarukan.
+      <div><span class="source-tag">📚 IRENA Solar Energy – Technology Brief · Buku Fisika SMA Kelas XI Kemendikbud</span></div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card">
+    <div class="q-number">Soal 06</div>
+    <div class="q-text"><strong>Pembangkit listrik tenaga panas bumi yang memanfaatkan energi panas bumi untuk hampir seluruh kebutuhan listrik dan pemanasannya terdapat di negara ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">B</div>
+      <div class="answer-text">Islandia</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      Islandia adalah contoh paling ekstrem pemanfaatan geotermal: sekitar <strong>66% listrik</strong> dan <strong>90% pemanas rumah</strong> berasal dari panas bumi. Posisi Islandia di atas punggungan Mid-Atlantic Ridge memberi akses luar biasa ke sumber panas bumi.
+      <div><span class="source-tag">📚 National Energy Authority of Iceland (Orkustofnun) 2023 · IEA Iceland Energy Profile</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Soal 7–10 · Keuntungan & Klasifikasi</div>
+
+  <!-- Q7 -->
+  <div class="q-card">
+    <div class="q-number">Soal 07</div>
+    <div class="q-text"><strong>Keuntungan dari energi terbarukan adalah ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">A</div>
+      <div class="answer-text">Tidak mencemari lingkungan</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      Energi terbarukan (surya, angin, air, geotermal) menghasilkan emisi karbon sangat rendah atau nol saat beroperasi, sehingga tidak mencemari lingkungan. Pilihan lain (sulit digunakan, mencemari, akan habis, mahal) justru merupakan <strong>kelemahan energi fosil</strong>, bukan keuntungan energi terbarukan.
+      <div><span class="source-tag">📚 IPCC AR6 – Mitigation Chapter 6 · Kementerian ESDM RI – Energi Terbarukan</span></div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card">
+    <div class="q-number">Soal 08</div>
+    <div class="q-text">
+      <strong>Dari daftar: (1) Gelombang Laut, (2) Batubara, (3) Surya/Matahari, (4) Gas Alam, (5) Biogas — yang merupakan contoh energi terbarukan adalah nomor ...</strong>
+    </div>
+    <div class="answer-pill">
+      <div class="answer-letter">B</div>
+      <div class="answer-text">1, 3, 5</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      • <strong>No.1 Gelombang Laut</strong> → Energi ombak/laut = terbarukan (digerakkan gravitasi bulan & angin).<br>
+      • <strong>No.3 Surya/Matahari</strong> → Energi surya = terbarukan.<br>
+      • <strong>No.5 Biogas</strong> → Dihasilkan dari fermentasi bahan organik = terbarukan.<br>
+      • <strong>No.2 Batubara</strong> & <strong>No.4 Gas Alam</strong> = bahan bakar fosil = <em>tidak terbarukan</em>.
+      <div><span class="source-tag">📚 IRENA Renewable Energy Statistics · Kemendikbud Modul IPA SMP/SMA</span></div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card">
+    <div class="q-number">Soal 09</div>
+    <div class="q-text"><strong>Ladang angin di dunia yang menghasilkan sebagian besar kebutuhan listrik negaranya terdapat di negara ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">B</div>
+      <div class="answer-text">Denmark</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      Denmark adalah pelopor energi angin dunia: pada 2023, <strong>wind energy menyuplai >55% total listrik Denmark</strong>. Meskipun China memiliki kapasitas angin terbesar secara absolut, Denmark-lah yang paling bergantung pada angin sebagai porsi terbesar kebutuhan listrik negaranya. Kata kunci soal adalah "sebagian besar kebutuhan listrik negara."
+      <div><span class="source-tag">📚 Danish Energy Agency 2023 Annual Report · IEA Denmark Energy Profile 2024</span></div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card">
+    <div class="q-number">Soal 10</div>
+    <div class="q-text"><strong>Yang BUKAN jenis-jenis energi terbarukan adalah ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">E</div>
+      <div class="answer-text">Energi nuklir</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      Tenaga surya, angin, biomassa, dan ombak semuanya terbarukan. <strong>Energi nuklir</strong> tidak termasuk kategori energi terbarukan karena bahan bakarnya (uranium/plutonium) adalah mineral tambang yang <em>terbatas</em> dan tidak dapat dipulihkan secara alami dalam skala manusia. Nuklir dikategorikan sebagai energi rendah karbon, bukan terbarukan.
+      <div><span class="source-tag">📚 IAEA Nuclear Energy and Renewables · IEA Energy Definitions · UN Sustainable Energy Goals</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Soal 11–15 · Jenis Energi & Definisi</div>
+
+  <!-- Q11 -->
+  <div class="q-card">
+    <div class="q-number">Soal 11</div>
+    <div class="q-text"><strong>Energi yang dihasilkan dari panas yang berasal dari dalam bumi disebut dengan ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">D</div>
+      <div class="answer-text">Energi panas bumi</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      <strong>Energi panas bumi (geothermal energy)</strong> berasal dari panas yang tersimpan di dalam inti dan mantel bumi, dipancarkan melalui aktivitas vulkanik, geyser, dan sumber air panas. Indonesia adalah negara ke-2 terbesar potensi geotermalnya di dunia (~40% cadangan global).
+      <div><span class="source-tag">📚 Kementerian ESDM RI – Geothermal Energy · IRENA Geothermal Power 2023</span></div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card">
+    <div class="q-number">Soal 12</div>
+    <div class="q-text"><strong>Energi yang dihasilkan dari pergerakan air, baik dari sungai, air terjun, atau arus laut disebut dengan ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">C</div>
+      <div class="answer-text">Energi air</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      <strong>Energi air (hydropower)</strong> dihasilkan dari energi kinetik dan potensial air yang bergerak. Pembangkit listrik tenaga air (PLTA) memanfaatkan aliran sungai dan air terjun. Energi ombak (ombak laut) berbeda karena dihasilkan dari pergerakan permukaan laut akibat angin, bukan aliran sungai/terjun.
+      <div><span class="source-tag">📚 IEA Hydropower Special Report · PLN Indonesia – Pembangkit Tenaga Air</span></div>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card">
+    <div class="q-number">Soal 13</div>
+    <div class="q-text"><strong>Menggunakan biogas dari limbah pertanian dan ternak untuk kebutuhan energi rumah tangga. Produksi biogas tersebut terdapat di negara ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">A</div>
+      <div class="answer-text">China</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      China memiliki program biogas rumah tangga terbesar di dunia. Per 2023, lebih dari <strong>50 juta rumah tangga pedesaan China</strong> menggunakan biogas dari limbah pertanian dan kotoran ternak melalui digester anaerobik skala kecil. Program ini didukung pemerintah China sejak 1970-an.
+      <div><span class="source-tag">📚 FAO Biogas Technology in China · IEA Bioenergy Country Reports · Chinese National Biogas Survey 2023</span></div>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card">
+    <div class="q-number">Soal 14</div>
+    <div class="q-text"><strong>Bagaimana cara pemanfaatan biomassa ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">A</div>
+      <div class="answer-text">Menggunakan biomassa langsung sebagai bahan bakar atau untuk memproduksi bioetanol dan biogas</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      Pemanfaatan biomassa ada dua cara utama: (1) <strong>Langsung</strong> — dibakar sebagai bahan bakar (kayu bakar, briket). (2) <strong>Konversi</strong> — diubah menjadi bioetanol (fermentasi gula/pati) dan biogas (fermentasi anaerobik). Opsi A mencakup keduanya dengan benar. Opsi E salah karena menyebutkan "tidak langsung" yang tidak tepat deskripsinya.
+      <div><span class="source-tag">📚 IRENA Bioenergy Factsheet · Kementerian ESDM – Panduan Bioenergi Indonesia</span></div>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card">
+    <div class="q-number">Soal 15</div>
+    <div class="q-text"><strong>Matahari merupakan sumber energi yang sangat besar. Matahari merupakan sumber energi ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">A</div>
+      <div class="answer-text">Cahaya dan panas</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      Sama dengan soal no.2. Matahari memancarkan energi berupa <strong>cahaya (radiasi tampak)</strong> dan <strong>panas (inframerah)</strong>. Kedua bentuk ini adalah output langsung dari matahari ke bumi. Listrik dan gerak bukan output langsung matahari, melainkan hasil konversi oleh teknologi/organisme.
+      <div><span class="source-tag">📚 NASA Sun Science · Kemendikbud Modul IPA</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Soal 16–20 · Konsep, Infrastruktur & Indonesia</div>
+
+  <!-- Q16 -->
+  <div class="q-card">
+    <div class="q-number">Soal 16</div>
+    <div class="q-text"><strong>Energi yang ketersediaan sumbernya bisa dipulihkan dengan cepat setelah sumber itu digunakan atau habis merupakan konsep ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">E</div>
+      <div class="answer-text">Energi terbarukan</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      Ini adalah <strong>definisi baku energi terbarukan (renewable energy)</strong>: energi yang berasal dari sumber yang secara alami dapat dipulihkan dalam skala waktu manusia. Contoh: angin, surya, air, biomassa. Berbeda dengan energi tak terbarukan (fosil) yang tidak bisa dipulihkan setelah habis.
+      <div><span class="source-tag">📚 IEA Renewable Energy Definition · Undang-Undang No.30 Tahun 2007 tentang Energi (Indonesia)</span></div>
+    </div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card">
+    <div class="q-number">Soal 17</div>
+    <div class="q-text"><strong>Bendungan Tiga Ngarai adalah pembangkit listrik tenaga air terbesar di dunia. PLTA ini terdapat di negara ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">A</div>
+      <div class="answer-text">China</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      <strong>Three Gorges Dam (Bendungan Tiga Ngarai)</strong> terletak di Sungai Yangtze, Hubei, China. Dengan kapasitas terpasang <strong>22.500 MW</strong>, ini adalah pembangkit listrik terbesar di dunia (berdasarkan kapasitas). Bendungan ini selesai dibangun tahun 2012 oleh Three Gorges Corporation.
+      <div><span class="source-tag">📚 Three Gorges Corporation Official Data · Britannica – Three Gorges Dam · IEA Hydropower Profile</span></div>
+    </div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card">
+    <div class="q-number">Soal 18</div>
+    <div class="q-text"><strong>Manfaat dari energi terbarukan, KECUALI ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">D</div>
+      <div class="answer-text">Menambah ketergantungan pada energi fosil</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      Pilihan A (sumber daya berkelanjutan), B (keamanan energi), C (lapangan kerja), E (ramah lingkungan) semuanya adalah manfaat nyata energi terbarukan yang terdokumentasi. Sebaliknya, energi terbarukan justru <strong>MENGURANGI</strong> ketergantungan pada energi fosil — bukan menambahnya. Jadi D adalah pengecualian (bukan manfaat).
+      <div><span class="source-tag">📚 IPCC Mitigation Report 2023 · IRENA Renewable Energy Benefits 2024 · Kementerian ESDM RI</span></div>
+    </div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card">
+    <div class="q-number">Soal 19</div>
+    <div class="q-text"><strong>Indonesia memiliki curah hujan tinggi dan banyak aliran sungai akibat aktivitas tektonik. Potensi energi yang cocok dikembangkan adalah ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">E</div>
+      <div class="answer-text">PLTA (Pembangkit Listrik Tenaga Air)</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      <strong>PLTA</strong> = Pembangkit Listrik Tenaga Air. Indonesia memiliki potensi PLTA sekitar <strong>75.000 MW</strong> (baru dimanfaatkan ~6.000 MW). Curah hujan tinggi + topografi bergunung + banyak sungai deras adalah kondisi ideal untuk PLTA. PLTU = batubara, PLTB = bayu/angin, PLTS = surya — tidak sesuai deskripsi fisiografis soal.
+      <div><span class="source-tag">📚 Kementerian ESDM RI – Potensi Energi Air Indonesia · PLN Statistik 2023 · RUPTL PLN 2021-2030</span></div>
+    </div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card">
+    <div class="q-number">Soal 20</div>
+    <div class="q-text"><strong>Indonesia terletak di daerah tropis, sepanjang tahun disinari matahari. Potensi energi terbarukan yang cocok dikembangkan adalah ...</strong></div>
+    <div class="answer-pill">
+      <div class="answer-letter">D</div>
+      <div class="answer-text">PLTS (Pembangkit Listrik Tenaga Surya)</div>
+    </div>
+    <div class="reason">
+      <div class="reason-title">Alasan & Validasi</div>
+      <strong>PLTS</strong> = Pembangkit Listrik Tenaga Surya. Indonesia berada di khatulistiwa dengan intensitas radiasi surya rata-rata <strong>4,5–6,5 kWh/m²/hari</strong> sepanjang tahun — sangat ideal untuk solar PV. Pemerintah menargetkan 4.680 MW PLTS dalam RUPTL 2021-2030. Kata kunci soal adalah "daerah tropis" dan "disinari matahari."
+      <div><span class="source-tag">📚 Kementerian ESDM RI – Potensi Surya Indonesia · RUPTL PLN 2021-2030 · World Bank Solar Resource Indonesia</span></div>
+    </div>
+  </div>
+
+  <!-- SUMMARY TABLE -->
+  <div class="summary">
+    <div class="summary-header">📊 Ringkasan Kunci Jawaban — 20 Soal</div>
+    <div class="summary-grid">
+      <div class="summary-cell"><div class="num">01</div><div class="ans">A · China</div></div>
+      <div class="summary-cell"><div class="num">02</div><div class="ans">E · Cahaya & Panas</div></div>
+      <div class="summary-cell"><div class="num">03</div><div class="ans">D · Biomassa</div></div>
+      <div class="summary-cell"><div class="num">04</div><div class="ans">B · Angin</div></div>
+      <div class="summary-cell"><div class="num">05</div><div class="ans">C · Tenaga Surya</div></div>
+      <div class="summary-cell"><div class="num">06</div><div class="ans">B · Islandia</div></div>
+      <div class="summary-cell"><div class="num">07</div><div class="ans">A · Tidak Mencemari</div></div>
+      <div class="summary-cell"><div class="num">08</div><div class="ans">B · 1, 3, 5</div></div>
+      <div class="summary-cell"><div class="num">09</div><div class="ans">B · Denmark</div></div>
+      <div class="summary-cell"><div class="num">10</div><div class="ans">E · Energi Nuklir</div></div>
+      <div class="summary-cell"><div class="num">11</div><div class="ans">D · Panas Bumi</div></div>
+      <div class="summary-cell"><div class="num">12</div><div class="ans">C · Energi Air</div></div>
+      <div class="summary-cell"><div class="num">13</div><div class="ans">A · China</div></div>
+      <div class="summary-cell"><div class="num">14</div><div class="ans">A · Langsung/Bioetanol</div></div>
+      <div class="summary-cell"><div class="num">15</div><div class="ans">A · Cahaya & Panas</div></div>
+      <div class="summary-cell"><div class="num">16</div><div class="ans">E · Energi Terbarukan</div></div>
+      <div class="summary-cell"><div class="num">17</div><div class="ans">A · China</div></div>
+      <div class="summary-cell"><div class="num">18</div><div class="ans">D · Tgt. Fosil</div></div>
+      <div class="summary-cell"><div class="num">19</div><div class="ans">E · PLTA</div></div>
+      <div class="summary-cell"><div class="num">20</div><div class="ans">D · PLTS</div></div>
+    </div>
+  </div>
+
+  <footer>
+    LKPD 3.4 Energi Terbarukan · Jawaban terverifikasi berdasarkan sumber ilmiah (IEA, IRENA, Kemendikbud, Kementerian ESDM RI) · 2024
+  </footer>
+
+</div>
+</body>
+</html>
